@@ -18,6 +18,8 @@ Claude Code localiza skills automaticamente em `.claude/skills/`:
 - `b3-swing-ponto-continuo`
 - `mql5-b3-quant-tester`
 - `organizar-acervo-bibliografico`
+- `algo-trading`
+- `clear-smart-trader-swing`
 - `registrar`
 
 ---
@@ -26,7 +28,7 @@ Claude Code localiza skills automaticamente em `.claude/skills/`:
 
 - **Compilar EA MQL5 (Headless MetaEditor):**
   ```powershell
-  & "C:\Program Files\Clear Investimentos MT5 Terminal\MetaEditor64.exe" /compile:"Y:\Claude\MCP_MT5\MQL5\Experts\B3Swing\B3Swing_C_RelativeStrength.mq5" /log:"compile.log"
+  & "Z:\MT5\Genial\MetaEditor64.exe" /compile:"Y:\Claude\MCP_MT5\MQL5\Experts\B3Swing\B3Swing_C_RelativeStrength.mq5" /log:"compile.log"
   Get-Content "compile.log"
   ```
 - **Executar Testes Unitários:**

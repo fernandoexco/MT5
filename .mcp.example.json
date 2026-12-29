@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "terminal": {
+      "type": "http",
+      "url": "http://127.0.0.1:22346/mcp",
+      "headers": {
+        "Authorization": "Bearer COLE_AQUI_O_TOKEN_DO_SERVIDOR_MCP_DO_MT5"
+      }
+    },
+    "metaeditor": {
+      "type": "http",
+      "url": "http://127.0.0.1:22345/mcp",
+      "headers": {
+        "Authorization": "Bearer COLE_AQUI_O_TOKEN_DO_SERVIDOR_MCP_DO_METAEDITOR"
+      }
+    }
+  }
+}

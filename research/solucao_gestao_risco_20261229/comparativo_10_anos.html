@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans, system-ui, -apple-system, sans-serif); color: var(--foreground); }
+  .wrap { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 8px); padding: 16px; }
+  .hdr { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .title { font-size: 14px; font-weight: 700; }
+  .sub { font-size: 11px; color: var(--muted-foreground); }
+  .leg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 6px 12px; margin-bottom: 12px; font-size: 11px; }
+  .leg-row { display: flex; align-items: center; gap: 6px; color: var(--foreground); }
+  .sw { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+  .line-solid { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .line-dash { width: 14px; height: 0; border-top: 2.5px dashed; display: inline-block; }
+  .arrow { font-size: 9px; color: var(--muted-foreground); }
+  svg { width: 100%; display: block; overflow: visible; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { text-align: left; font-size: 11px; color: var(--muted-foreground); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-family: var(--font-mono, monospace); font-variant-numeric: tabular-nums; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
+  .note { font-size: 11px; color: var(--muted-foreground); line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <div class="hdr">
+      <div class="title">Evolução de R$ 1.000 — 5 Anos Reais (2022–2026) + Projeção 5 Anos (2027–2031)</div>
+      <div class="sub">Linha sólida = realizado · Troca de cor + tracejado = projeção pelo ritmo anual (CAGR)</div>
+    </div>
+    <div class="leg-grid" id="legend"></div>
+    <svg id="chart" viewBox="0 0 696 310" style="height:310px"></svg>
+  </div>
+
+  <div class="panel">
+    <table>
+      <thead>
+        <tr>
+          <th>Série (Base R$ 1.000 em Jan/2022)</th>
+          <th class="num">Hoje (Dez/2026)</th>
+          <th class="num">5 Anos (%)</th>
+          <th class="num">Ritmo/Ano</th>
+          <th class="num">Projeção Dez/2031</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="note" style="margin-top:10px">
+      * Projeção matemática pelo ritmo composto (CAGR) dos últimos 5 anos reais — serve como referência visual e não é garantia de retorno futuro. Renda Fixa e caixa da Estratégia Nova já descontam 15% de IR (85% CDI). IPCA oficial BCB (SGS 433).
+    </div>
+  </div>
+</div>
+
+<script>
+const P = {"n_past": 61, "n_proj": 61, "past_labels": ["2022-01", "2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08", "2022-09", "2022-10", "2022-11", "2022-12", "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "proj_labels": ["2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06", "2027-07", "2027-08", "2027-09", "2027-10", "2027-11", "2027-12", "2028-01", "2028-02", "2028-03", "2028-04", "2028-05", "2028-06", "2028-07", "2028-08", "2028-09", "2028-10", "2028-11", "2028-12", "2029-01", "2029-02", "2029-03", "2029-04", "2029-05", "2029-06", "2029-07", "2029-08", "2029-09", "2029-10", "2029-11", "2029-12", "2030-01", "2030-02", "2030-03", "2030-04", "2030-05", "2030-06", "2030-07", "2030-08", "2030-09", "2030-10", "2030-11", "2030-12", "2031-01", "2031-02", "2031-03", "2031-04", "2031-05", "2031-06", "2031-07", "2031-08", "2031-09", "2031-10", "2031-11", "2031-12"], "series": [{"id": "nova", "name": "Estrat\u00e9gia Nova (TM + Vol + 2 Andares + CDI l\u00edq.)", "cPast": "#16a34a", "cProj": "#06b6d4", "w": 2.6, "past": [1000.0, 1067.29, 1048.63, 1019.04, 1000.25, 1009.04, 1003.65, 1012.48, 1023.0, 1027.03, 1086.82, 1095.92, 1105.9, 1120.79, 1146.74, 1168.28, 1177.39, 1228.51, 1251.85, 1264.65, 1259.68, 1287.61, 1298.52, 1363.18, 1379.58, 1397.62, 1502.45, 1536.89, 1530.69, 1518.49, 1528.66, 1498.77, 1521.02, 1522.67, 1518.18, 1528.41, 1507.99, 1534.9, 1530.46, 1639.61, 1692.89, 1687.28, 1691.62, 1645.84, 1694.91, 1787.43, 1933.24, 2067.92, 2235.05, 2443.64, 2428.6, 2323.24, 2305.47, 2334.87, 2357.07, 2427.89, 2345.75, 2466.18, 2573.34, 2598.32, 2614.07], "proj": [2614.07, 2656.27, 2699.15, 2742.73, 2787.01, 2832.0, 2877.72, 2924.18, 2971.39, 3019.36, 3068.1, 3117.64, 3167.97, 3219.11, 3271.08, 3323.89, 3377.55, 3432.08, 3487.49, 3543.79, 3601.0, 3659.13, 3718.21, 3778.23, 3839.23, 3901.21, 3964.19, 4028.19, 4093.22, 4159.3, 4226.45, 4294.68, 4364.02, 4434.47, 4506.06, 4578.81, 4652.73, 4727.84, 4804.17, 4881.73, 4960.54, 5040.62, 5122.0, 5204.69, 5288.71, 5374.09, 5460.85, 5549.01, 5638.6, 5729.63, 5822.13, 5916.12, 6011.63, 6108.68, 6207.3, 6307.51, 6409.34, 6512.81, 6617.96, 6724.8, 6833.36], "cagr": 21.19}, {"id": "rf", "name": "Renda Fixa (100% CDI l\u00edq. IR)", "cPast": "#3b82f6", "cProj": "#818cf8", "w": 2.0, "past": [1000.0, 1006.22, 1012.68, 1020.65, 1027.88, 1036.92, 1045.86, 1055.05, 1065.53, 1075.23, 1084.55, 1093.96, 1103.92, 1114.93, 1123.62, 1134.83, 1143.68, 1154.6, 1165.11, 1175.72, 1187.07, 1196.88, 1207.03, 1216.42, 1225.21, 1235.73, 1244.13, 1252.92, 1262.36, 1271.29, 1279.8, 1289.66, 1299.17, 1308.38, 1318.7, 1327.58, 1337.57, 1349.6, 1360.9, 1372.04, 1384.34, 1397.73, 1410.76, 1426.04, 1440.14, 1455.06, 1470.82, 1483.98, 1498.65, 1514.17, 1527.0, 1542.72, 1557.0, 1571.19, 1586.13, 1602.5, 1617.38, 1632.24, 1647.1, 1660.66, 1670.73], "proj": [1670.73, 1685.08, 1699.56, 1714.16, 1728.89, 1743.74, 1758.72, 1773.83, 1789.07, 1804.44, 1819.94, 1835.58, 1851.35, 1867.25, 1883.29, 1899.47, 1915.79, 1932.25, 1948.85, 1965.59, 1982.48, 1999.51, 2016.69, 2034.01, 2051.49, 2069.11, 2086.89, 2104.82, 2122.9, 2141.14, 2159.53, 2178.08, 2196.8, 2215.67, 2234.7, 2253.9, 2273.26, 2292.79, 2312.49, 2332.36, 2352.4, 2372.61, 2392.99, 2413.55, 2434.28, 2455.19, 2476.29, 2497.56, 2519.02, 2540.66, 2562.49, 2584.5, 2606.7, 2629.1, 2651.68, 2674.47, 2697.44, 2720.62, 2743.99, 2767.56, 2791.34], "cagr": 10.81}, {"id": "ibov", "name": "\u00cdndice Geral (IBOV)", "cPast": "#9333ea", "cProj": "#ec4899", "w": 1.9, "past": [1000.0, 1069.85, 1079.37, 1144.79, 1029.14, 1062.28, 940.09, 984.19, 1044.85, 1049.74, 1106.99, 1073.11, 1046.87, 1082.12, 1001.05, 971.95, 996.28, 1033.51, 1126.55, 1163.33, 1104.18, 1112.04, 1079.38, 1214.74, 1280.12, 1218.75, 1230.85, 1222.13, 1201.31, 1164.81, 1182.06, 1217.8, 1297.48, 1257.53, 1237.46, 1198.87, 1147.5, 1203.33, 1171.5, 1242.67, 1288.54, 1307.23, 1324.67, 1269.49, 1349.17, 1395.11, 1426.61, 1517.54, 1537.13, 1730.21, 1801.02, 1788.38, 1787.01, 1657.93, 1641.12, 1698.11, 1692.57, 1777.68, 1601.97, 1701.44, 1574.68], "proj": [1574.68, 1586.64, 1598.69, 1610.84, 1623.07, 1635.4, 1647.83, 1660.34, 1672.96, 1685.66, 1698.47, 1711.37, 1724.37, 1737.47, 1750.67, 1763.97, 1777.37, 1790.87, 1804.47, 1818.18, 1831.99, 1845.91, 1859.93, 1874.06, 1888.29, 1902.64, 1917.09, 1931.65, 1946.33, 1961.11, 1976.01, 1991.02, 2006.14, 2021.38, 2036.74, 2052.21, 2067.8, 2083.5, 2099.33, 2115.28, 2131.35, 2147.54, 2163.85, 2180.29, 2196.85, 2213.54, 2230.35, 2247.29, 2264.36, 2281.56, 2298.9, 2316.36, 2333.95, 2351.68, 2369.55, 2387.55, 2405.68, 2423.96, 2442.37, 2460.92, 2479.62], "cagr": 9.51}, {"id": "ipca", "name": "Infla\u00e7\u00e3o (IPCA oficial BCB)", "cPast": "#ea580c", "cProj": "#facc15", "w": 1.8, "past": [1000.0, 1005.4, 1015.55, 1032.01, 1042.95, 1047.85, 1054.87, 1047.7, 1043.92, 1040.9, 1047.04, 1051.33, 1057.85, 1063.46, 1072.39, 1080.0, 1086.59, 1089.09, 1088.22, 1089.52, 1092.03, 1094.87, 1097.5, 1100.57, 1106.73, 1111.38, 1120.61, 1122.4, 1126.66, 1131.85, 1134.22, 1138.53, 1138.31, 1143.31, 1149.72, 1154.2, 1160.2, 1162.06, 1177.28, 1183.87, 1188.97, 1192.06, 1194.92, 1198.02, 1196.71, 1202.45, 1203.53, 1205.7, 1209.68, 1213.67, 1222.17, 1232.92, 1241.18, 1248.38, 1250.38, 1251.25, 1247.25, 1257.48, 1259.24, 1263.77, 1268.74], "proj": [1268.74, 1273.78, 1278.85, 1283.93, 1289.03, 1294.16, 1299.3, 1304.47, 1309.65, 1314.86, 1320.08, 1325.33, 1330.6, 1335.89, 1341.2, 1346.53, 1351.88, 1357.26, 1362.65, 1368.07, 1373.5, 1378.96, 1384.45, 1389.95, 1395.47, 1401.02, 1406.59, 1412.18, 1417.79, 1423.43, 1429.09, 1434.77, 1440.47, 1446.2, 1451.95, 1457.72, 1463.51, 1469.33, 1475.17, 1481.03, 1486.92, 1492.83, 1498.76, 1504.72, 1510.7, 1516.71, 1522.74, 1528.79, 1534.87, 1540.97, 1547.09, 1553.24, 1559.42, 1565.62, 1571.84, 1578.09, 1584.36, 1590.66, 1596.98, 1603.33, 1609.7], "cagr": 4.88}, {"id": "ant", "name": "Estrat\u00e9gia Anterior (Rob\u00f4 Atual s/ CDI)", "cPast": "#dc2626", "cProj": "#94a3b8", "w": 2.0, "past": [1000.0, 1028.7, 1078.27, 1083.7, 1019.99, 1019.56, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96, 973.96], "proj": [973.96, 973.53, 973.1, 972.68, 972.25, 971.82, 971.39, 970.97, 970.54, 970.11, 969.69, 969.26, 968.83, 968.41, 967.98, 967.56, 967.13, 966.71, 966.28, 965.86, 965.43, 965.01, 964.58, 964.16, 963.73, 963.31, 962.89, 962.46, 962.04, 961.62, 961.2, 960.77, 960.35, 959.93, 959.51, 959.08, 958.66, 958.24, 957.82, 957.4, 956.98, 956.56, 956.14, 955.72, 955.3, 954.88, 954.46, 954.04, 953.62, 953.2, 952.78, 952.36, 951.94, 951.52, 951.1, 950.69, 950.27, 949.85, 949.43, 949.02, 948.6], "cagr": -0.53}]};
+const fmtBRL = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const fmtPct = v => (v >= 0 ? '+' : '') + v.toFixed(1).replace('.', ',') + '%';
+
+// Build legend
+const legEl = document.getElementById('legend');
+legEl.innerHTML = P.series.map(s => `
+  <div class="leg-row">
+    <span class="sw">
+      <span class="line-solid" style="background:${s.cPast}"></span>
+      <span class="arrow">→</span>
+      <span class="line-dash" style="border-color:${s.cProj}"></span>
+    </span>
+    <span>${s.name}</span>
+  </div>
+`).join('');
+
+// Build table
+const tb = document.getElementById('tbody');
+tb.innerHTML = P.series.map(s => {
+  const v5 = s.past[s.past.length - 1];
+  const v10 = s.proj[s.proj.length - 1];
+  const ret5 = (v5 / 1000 - 1) * 100;
+  return `<tr>
+    <td><span class="dot" style="background:${s.cPast}"></span><span class="dot" style="background:${s.cProj}"></span>${s.name}</td>
+    <td class="num"><strong>${fmtBRL(v5)}</strong></td>
+    <td class="num">${fmtPct(ret5)}</td>
+    <td class="num">${fmtPct(s.cagr)}/a</td>
+    <td class="num"><strong>${fmtBRL(v10)}</strong></td>
+  </tr>`;
+}).join('');
+
+// Draw SVG chart
+const svg = document.getElementById('chart');
+const W = 696, H = 310, padL = 56, padR = 76, padT = 22, padB = 28;
+const cw = W - padL - padR, ch = H - padT - padB;
+const totalSteps = (P.n_past - 1) + (P.n_proj - 1); // 60 + 60 = 120
+const todayStep = P.n_past - 1; // 60
+
+const allVals = P.series.flatMap(s => [...s.past, ...s.proj]);
+const yMin = 500;
+const yMax = Math.ceil(Math.max(...allVals) / 1000) * 1000 + 200;
+
+const xOf = idx => padL + (idx / totalSteps) * cw;
+const yOf = v => padT + ((yMax - v) / (yMax - yMin)) * ch;
+
+let out = '';
+
+// Shaded projection background
+const xToday = xOf(todayStep);
+out += `<rect x="${xToday.toFixed(1)}" y="${padT}" width="${(W - padR - xToday).toFixed(1)}" height="${ch}" fill="var(--muted-foreground)" opacity="0.06" rx="4" />`;
+out += `<text x="${(padL + (xToday - padL)/2).toFixed(1)}" y="${padT - 7}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted-foreground)">PASSADO REAL (2022–2026)</text>`;
+out += `<text x="${(xToday + (W - padR - xToday)/2).toFixed(1)}" y="${padT - 7}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted-foreground)">PROJEÇÃO 5 ANOS (2027–2031)</text>`;
+
+// Horizontal grid
+const ticks = [1000, 2000, 3000, 4000, 5000, 6000, 7000].filter(t => t <= yMax);
+for (const t of ticks) {
+  const y = yOf(t);
+  out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${t===1000?'':'3,3'}" opacity="${t===1000?0.9:0.5}" />`;
+  out += `<text x="${padL - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted-foreground)" font-family="var(--font-mono,monospace)">R$ ${(t/1000).toFixed(0)}k</text>`;
+}
+
+// Year ticks along X axis (2022..2031)
+for (let yr = 2022; yr <= 2031; yr++) {
+  const step = (yr - 2022) * 12;
+  const x = xOf(step);
+  out += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="var(--border)" stroke-width="1" opacity="0.25" />`;
+  out += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--muted-foreground)" font-family="var(--font-mono,monospace)">${yr}</text>`;
+}
+
+// Vertical HOJE line
+out += `<line x1="${xToday.toFixed(1)}" y1="${padT}" x2="${xToday.toFixed(1)}" y2="${H - padB}" stroke="var(--foreground)" stroke-width="1.3" stroke-dasharray="4,3" opacity="0.65" />`;
+out += `<rect x="${(xToday - 24).toFixed(1)}" y="${(H - padB - 16).toFixed(1)}" width="48" height="14" rx="3" fill="var(--card)" stroke="var(--border)" />`;
+out += `<text x="${xToday.toFixed(1)}" y="${(H - padB - 6).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--foreground)">HOJE</text>`;
+
+// Plot series: past (solid, cPast) and projection (dashed, cProj)
+const endLabels = [];
+for (const s of P.series) {
+  const ptsPast = s.past.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+  const ptsProj = s.proj.map((v, i) => `${xOf(todayStep + i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+  out += `<polyline fill="none" stroke="${s.cPast}" stroke-width="${s.w}" points="${ptsPast}" />`;
+  out += `<polyline fill="none" stroke="${s.cProj}" stroke-width="${s.w}" stroke-dasharray="6,3.5" points="${ptsProj}" />`;
+  // Marker at HOJE
+  const vToday = s.past[s.past.length - 1];
+  out += `<circle cx="${xToday.toFixed(1)}" cy="${yOf(vToday).toFixed(1)}" r="3.2" fill="${s.cPast}" stroke="var(--card)" stroke-width="1.2" />`;
+  // Marker at 2031
+  const vEnd = s.proj[s.proj.length - 1];
+  const xEnd = xOf(totalSteps);
+  const yEnd = yOf(vEnd);
+  out += `<circle cx="${xEnd.toFixed(1)}" cy="${yEnd.toFixed(1)}" r="3.2" fill="${s.cProj}" />`;
+  endLabels.push({ y: yEnd, val: vEnd, color: s.cProj });
+}
+
+// De-overlap right-hand labels
+endLabels.sort((a, b) => a.y - b.y);
+for (let i = 1; i < endLabels.length; i++) {
+  if (endLabels[i].y - endLabels[i - 1].y < 13) {
+    endLabels[i].y = endLabels[i - 1].y + 13;
+  }
+}
+for (const lb of endLabels) {
+  out += `<text x="${(W - padR + 7).toFixed(1)}" y="${(lb.y + 3.5).toFixed(1)}" font-size="10.5" font-weight="700" fill="${lb.color}" font-family="var(--font-mono,monospace)">${fmtBRL(lb.val)}</text>`;
+}
+
+svg.innerHTML = out;
+</script>
+</body>
+</html>

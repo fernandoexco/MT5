@@ -74,11 +74,23 @@ if(MathAbs(AccountInfoDouble(ACCOUNT_BALANCE) - startingCapital) > 0.01 ||
 
 Compile e capture erros diretamente pelo PowerShell sem abrir a interface gráfica:
 ```powershell
-& "C:\Program Files\Clear Investimentos MT5 Terminal\MetaEditor64.exe" /compile:"Y:\Claude\MCP_MT5\MQL5\Experts\B3Swing\SeuEA.mq5" /log:"compile.log"
+& "Z:\MT5\Genial\MetaEditor64.exe" /compile:"Y:\Claude\MCP_MT5\MQL5\Experts\B3Swing\SeuEA.mq5" /log:"compile.log"
 Start-Sleep -Seconds 2
 Get-Content "compile.log"
 ```
 Verifique sempre a saída: `Result: 0 errors, 0 warnings`.
+- O executável sai com código 1 **mesmo quando compila**; não use o código de saída.
+- O log é UTF-16: leia com `Get-Content compile.log -Encoding Unicode`.
+
+### Backtest no Strategy Tester via MCP do terminal
+1. `get_workspace_info` primeiro; o `.mq5`/`.ex5` deve ficar sob `MQL5\Experts` do diretório de dados do terminal (raiz de escrita), não no repositório.
+2. **Armadilha:** o MCP só aceita programas que o terminal conhecia **quando abriu**. Um `.ex5` compilado depois retorna `must reference a compiled program`, e "Atualizar" no Navegador não resolve. Compile antes de abrir o terminal, compile pelo MCP do MetaEditor (exige o MetaEditor aberto e token válido) ou reinicie o terminal **com autorização do usuário**, conferindo antes 0 posições e 0 ordens.
+3. `tester_prepare_inputs` (.set) + `tester_prepare_config` (.ini em `MQL5\Profiles\Tester`) + `tester_run_backtest(wait=true)` + `tester_get_report(path=...)`.
+4. O relatório JSON omite chaves (ex.: `gross_loss`) quando não há trades; use valores padrão.
+5. `m1 ohlc` executa stops no preço exato e sem taxa: desconte custos e slippage por trade fora do Tester.
+6. Séries contínuas da Clear (`WIN$N`, `WDO$N`) rodam no Tester e cobrem ~3,5 anos em M5.
+7. Confira a lógica de horário pelo diário do Tester (`get_tester_journal` com filtro, ex. `"16:25:"`).
+8. Exemplo completo: `tools/mt5_tester_daytrade.py` (20 simulações em lote via `tools/mt5mcp.py`).
 
 ---
 

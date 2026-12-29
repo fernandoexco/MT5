@@ -22,17 +22,20 @@ O repositório padroniza procedimentos operacionais em formato aberto (Agent Ski
 3. **`b3-swing-ifr2-alta-eficiencia`**: Estratégia quantitativa principal (+40,36% a.a., PF 4,95, Hit Rate 82,05%, DD -3,68%). Reversão à média em IFR(2) < 25, filtro SMA(20), força relativa $RS_{60} > 0$ e dimensionamento Half-Kelly com caixa remunerado a 100% do CDI.
 4. **`b3-swing-ponto-continuo`**: Setup seguidor de tendência (+156,84% em 5 anos, PF 1,33, DD -15,93%). Recuos até a MME 21, confirmação de rompimento de máxima e alvo assimétrico de 2× ATR.
 5. **`organizar-acervo-bibliografico`**: Organização de acervos de livros, PDFs e apostilas (pasta plana, nomenclatura padronizada e OCR paralelo Tesseract).
+6. **`algo-trading`**: Diagnóstico, auditoria das 4 camadas de permissão e controle remoto/assistido do Algo Trading no MT5 (injeção Win32 `WM_COMMAND 33527`, `OpenInputDesktop`, resolução de `retcode 10027` sob UIPI no Windows 11 e atalho `Ctrl + E`).
+7. **`clear-smart-trader-swing`**: Estratégia institucional de Swing Trade IFR2 Híbrido para banca de R$ 500 via Clear Smart Trader API REST/OAuth2 (`CORE_HIBRIDO_500`: +38,82% líq. IR em 1A, +92,14% em 5A; roteamento fracionário `*F` isento de IR < R$ 20k/mês, manifesto SHA-256 e reconciliação SQLite).
+8. **[`b3-ilustrar-entrada-ifr2`](.agents/skills/b3-ilustrar-entrada-ifr2/SKILL.md)**: Padrão visual para explicar a perspectiva de compra, com mapa atual dos ativos e exemplo histórico anotado de entrada e saída.
 
 ---
 
 ## 3. Conexão Automática ao MetaTrader 5 (MCP)
 
-**Conexão validada em 23/11/2026 e 24/11/2026.** O terminal Clear Investimentos MT5 (build 6230) conecta-se via servidor local MCP na porta `127.0.0.1:22346` sob a conta da Clear.
+O **Genial Investimentos MT5** (`Z:/MT5/Genial`, servidor `GenialInvestimentos-PRD`) atende o MCP `terminal` em `http://127.0.0.1:22346/mcp`. O MCP `metaeditor` atende em `http://127.0.0.1:22345/mcp` enquanto o MetaEditor estiver aberto.
 
-- Na primeira tarefa que exigir acesso ao MT5 em cada sessão, utilize o endpoint MCP `terminal`. Se o terminal estiver fechado, abra `C:/Program Files/Clear Investimentos MT5 Terminal/terminal64.exe` e aguarde a resposta do servidor local.
-- Se o MCP direto não estiver ativo na sessão da IA, utilize o cliente MCP `tools/mt5mcp.py`, que lê a configuração local em `.mcp.json`.
+- Na primeira tarefa que exigir acesso ao MT5 em cada sessão, utilize o endpoint MCP `terminal`. Se o terminal estiver fechado, abra `Z:/MT5/Genial/terminal64.exe` e aguarde a resposta do servidor local.
+- Se o MCP direto não estiver ativo na sessão da IA, utilize `tools/mt5mcp.py`, que lê `.mcp.json`. Rode `python tools/mt5mcp.py` para testar os dois servidores em modo somente leitura. Veja [configuração por agente](tools/README_MT5_MCP.md).
 - **Segurança de Credenciais:** Nunca exponha senhas, tokens ou dados de conta no chat, em relatórios ou em commits do Git.
-- Confirme a conexão com a ferramenta `get_trading_account_info` e valide se a conta retornada pertence ao servidor `ClearInvestimentos-CLEAR`.
+- Confirme a conexão com `get_trading_account_info` e valide o servidor `GenialInvestimentos-PRD`.
 
 ---
 

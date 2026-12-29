@@ -1,0 +1,27 @@
+{
+  "mode": "simulation",
+  "strategy_version": "swing-v1",
+  "capital_brl": "500",
+  "maximum_notional_brl": "450",
+  "maximum_planned_loss_brl": "2.50",
+  "cumulative_net_loss_block_brl": "20",
+  "expected_account": {
+    "broker": "Clear (XP Investimentos CCTVM)",
+    "server": "ClearInvestimentos-CLEAR",
+    "login": "1001361102",
+    "currency": "BRL",
+    "type": "real"
+  },
+  "costs": {"rate": "0.0005", "fixed": "0.05", "stop_slippage_ticks": 2},
+  "costs_confirmed_with_broker": false,
+  "calendar_file": "config/b3.sessions.json",
+  "corporate_events_reviewed": false,
+  "symbol_market_profiles": {},
+  "protection_overnight_and_disconnect_verified": false,
+  "protection_storage": "UNCONFIRMED",
+  "live_adapter_implemented": false,
+  "real_authorization": false,
+  "universe_policy": "Catálogo à vista BRL com contrato unitário; lote e passo do servidor, sem inferir fracionário",
+  "selection_order": "symbol ascending, first complete affordable signal; one position globally",
+  "database": "state/swing.paper.sqlite3"
+}

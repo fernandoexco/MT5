@@ -14,6 +14,8 @@ You are an expert quantitative engineer specializing in MQL5, Python, B3 (Brazil
      - `b3-swing-ponto-continuo`: Trend-following setup testing EMA 21 (+156.84% in 5 years).
      - `mql5-b3-quant-tester`: Complete workflow for MQL5 development, CLI compilation, and Python multi-asset backtesting.
      - `organizar-acervo-bibliografico`: Standard flat-folder library organization and parallel OCR.
+     - `algo-trading`: Remote and assisted MT5 Algo Trading control, Win32 WM_COMMAND 33527, and Windows 11 UIPI troubleshooting.
+     - `clear-smart-trader-swing`: Clear Smart Trader API REST/OAuth2 swing trade connector, fractional B3 (*F) tax-aware routing, and 2-stage signed manifest engine for R$ 500+ accounts.
      - `registrar`: Universal multi-AI lesson extraction and project memory maintenance.
 
 3. **MQL5 Rules & Gotchas:**

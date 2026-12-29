@@ -1,12 +1,25 @@
 # Contem o token da API do MT5 - nunca publicar
 .mcp.json
 .codex/
-# Arquivos de trabalho da coleta
+/.agents/mcp_config.json
+/.grok/config.toml
+/opencode.json
+
+# Arquivos de trabalho, caches e estado local
 tools/cache_coleta.json
 tools/catalogo.json
 tools/__pycache__/
 __pycache__/
 state/
+*.ex5
+
+# Credenciais Smart Trader API (nunca publicar)
+state/secrets/
+*.pem
+
+# Acervo pesado, dumps privados e artefatos transitorios
+Acervo_Bibliografico/
+recovery/
 reports/connection.json
 reports/symbol_specs.json
 reports/ohlc.snapshot.json
@@ -15,5 +28,9 @@ reports/scans/
 reports/routine.*.json
 reports/scan.run.log
 reports/backtest/data/
-
-*.ex5
+reports/daytrade/
+reports/*.png
+reports/synthetic.*
+research/**/*.jsonl.gz
+research/**/resultados/
+research/ifr2_*/dados/

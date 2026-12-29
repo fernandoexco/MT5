@@ -18,7 +18,7 @@ O **MCP_MT5** é um projeto de engenharia quantitativa e automação de swing tr
 ## 2. Memória e Regras de Registro
 
 - Sempre consulte [`memory/bastao.md`](../memory/bastao.md) e [`memory/aprendizados.md`](../memory/aprendizados.md) para verificar o estado recente e as armadilhas técnicas conhecidas.
-- As skills operacionais do projeto residem em `.agents/skills/`, `.claude/skills/` e `skills/`.
+- As skills operacionais do projeto residem em `.agents/skills/`, `.claude/skills/`, `.codex/skills/` e `skills/` (incluindo `algo-trading`, `b3-swing-ifr2-alta-eficiencia`, `b3-swing-ponto-continuo`, `clear-smart-trader-swing`, `mql5-b3-quant-tester`, `organizar-acervo-bibliografico` e `registrar`).
 - Quando o usuário solicitar registrar lições ou atualizar a memória, siga o padrão de 5 campos documentado em `skills/registrar/SKILL.md`.
 
 ---

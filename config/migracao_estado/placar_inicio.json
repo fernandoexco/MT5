@@ -1,0 +1,22 @@
+{
+  "start_ts": "2026-12-29T11:10:48",
+  "start_date": "2026-12-29",
+  "nova_equity_inicial": 995.91,
+  "legacy_equity_inicial": 996.0,
+  "bova11_inicial": 165.71,
+  "lftb11_inicial": 131.08,
+  "cdi_daily_ref": 0.00050788,
+  "ipca_12m_ref": 0.048164,
+  "total_aportado": 2855.92,
+  "cotas_nova": 2854.632215,
+  "cotas_legacy": 2856.01,
+  "aportes": [
+    {
+      "ts": "2026-12-29T13:07:36",
+      "date": "2026-12-29",
+      "valor": 1860.01,
+      "nav_nova": 1.000693,
+      "bova11": 165.71
+    }
+  ]
+}

@@ -18,11 +18,13 @@ O Antigravity e o Gemini descobrem as skills localizadas em `.agents/skills/`:
 - [`b3-swing-ponto-continuo`](file:///Y:/Claude/MCP_MT5/.agents/skills/b3-swing-ponto-continuo/SKILL.md)
 - [`mql5-b3-quant-tester`](file:///Y:/Claude/MCP_MT5/.agents/skills/mql5-b3-quant-tester/SKILL.md)
 - [`organizar-acervo-bibliografico`](file:///Y:/Claude/MCP_MT5/.agents/skills/organizar-acervo-bibliografico/SKILL.md)
+- [`algo-trading`](file:///Y:/Claude/MCP_MT5/.agents/skills/algo-trading/SKILL.md)
+- [`clear-smart-trader-swing`](file:///Y:/Claude/MCP_MT5/.agents/skills/clear-smart-trader-swing/SKILL.md)
 - [`registrar`](file:///Y:/Claude/MCP_MT5/.agents/skills/registrar/SKILL.md)
 
 ---
 
 ## 3. Diretrizes de Execução
 
-- **MetaTrader 5 via MCP:** Priorize consultas ao terminal Clear MT5 usando o cliente local `tools/mt5mcp.py` ou a integração MCP ativa.
+- **MetaTrader 5 via MCP:** Use o terminal Genial via MCP ou pelo cliente local `tools/mt5mcp.py`. Veja a [configuração por agente](tools/README_MT5_MCP.md).
 - **Risco e Segurança:** Modo padrão restrito a simulação/paper trading. Bloqueio nativo de ordens reais em MQL5 com `MQLInfoInteger(MQL_TESTER)`.

@@ -1,0 +1,16 @@
+{
+  "in_pause": false,
+  "recovery_stage": 0,
+  "reentry_nav": null,
+  "pause_count": 0,
+  "reentry_count": 0,
+  "positions_meta": {},
+  "virtual_nav_history": [
+    {
+      "date": "2026-12-28",
+      "nav": 166997.0
+    }
+  ],
+  "virtual_trades": [],
+  "last_updated": "2026-12-28"
+}
