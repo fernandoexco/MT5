@@ -5,3 +5,9 @@
 {"ts": "2026-12-29T13:07:36", "nova": 2856.61, "legacy": 2856.01, "cdi": 2855.92, "ibov": 2855.92, "ipca": 2855.92, "nova_pct": 0.0693, "legacy_pct": 0.0, "cdi_pct": 0.0, "ibov_pct": 0.0, "ipca_pct": 0.0}
 {"ts": "2026-12-29T13:15:15", "nova": 2856.68, "legacy": 2856.01, "cdi": 2855.92, "ibov": 2857.64, "ipca": 2855.92, "nova_pct": 0.0717, "legacy_pct": 0.0, "cdi_pct": 0.0, "ibov_pct": 0.0603, "ipca_pct": 0.0}
 {"ts": "2026-12-29T14:15:22", "nova": 2856.05, "legacy": 2856.01, "cdi": 2855.92, "ibov": 2861.61, "ipca": 2855.92, "nova_pct": 0.0497, "legacy_pct": 0.0, "cdi_pct": 0.0, "ibov_pct": 0.1991, "ipca_pct": 0.0}
+{"ts": "2026-12-29T15:15:15", "nova": 2856.89, "legacy": 2856.01, "cdi": 2855.92, "ibov": 2858.33, "ipca": 2855.92, "nova_pct": 0.0791, "legacy_pct": 0.0, "cdi_pct": 0.0, "ibov_pct": 0.0845, "ipca_pct": 0.0}
+{"ts": "2026-12-29T16:15:19", "nova": 2856.47, "legacy": 2856.01, "cdi": 2855.92, "ibov": 2868.33, "ipca": 2855.92, "nova_pct": 0.0644, "legacy_pct": 0.0, "cdi_pct": 0.0, "ibov_pct": 0.4345, "ipca_pct": 0.0}
+{"ts": "2026-12-29T17:15:13", "nova": 2857.73, "legacy": 2856.01, "cdi": 2855.92, "ibov": 2861.26, "ipca": 2855.92, "nova_pct": 0.1085, "legacy_pct": 0.0, "cdi_pct": 0.0, "ibov_pct": 0.1871, "ipca_pct": 0.0}
+{"ts": "2026-12-29T18:30:29", "nova": 2855.98, "legacy": 2856.01, "cdi": 2855.92, "ibov": 2858.51, "ipca": 2855.92, "nova_pct": 0.0472, "legacy_pct": 0.0, "cdi_pct": 0.0, "ibov_pct": 0.0905, "ipca_pct": 0.0}
+{"ts": "2026-12-30T10:15:19", "nova": 2859.76, "legacy": 2856.01, "cdi": 2855.92, "ibov": 2864.02, "ipca": 2856.29, "nova_pct": 0.1796, "legacy_pct": 0.0, "cdi_pct": 0.0, "ibov_pct": 0.2836, "ipca_pct": 0.0129}
+{"ts": "2026-12-30T10:49:47", "nova": 6658.81, "legacy": 6654.24, "cdi": 6654.15, "ibov": 6654.84, "ipca": 6654.52, "nova_pct": 0.2084, "legacy_pct": 0.0, "cdi_pct": 0.0, "ibov_pct": 0.0241, "ipca_pct": 0.0129}

@@ -7,9 +7,9 @@
   "lftb11_inicial": 131.08,
   "cdi_daily_ref": 0.00050788,
   "ipca_12m_ref": 0.048164,
-  "total_aportado": 2855.92,
-  "cotas_nova": 2854.632215,
-  "cotas_legacy": 2856.01,
+  "total_aportado": 6654.15,
+  "cotas_nova": 6644.964846,
+  "cotas_legacy": 6654.24,
   "aportes": [
     {
       "ts": "2026-12-29T13:07:36",
@@ -17,6 +17,13 @@
       "valor": 1860.01,
       "nav_nova": 1.000693,
       "bova11": 165.71
+    },
+    {
+      "ts": "2026-12-30T10:49:47",
+      "date": "2026-12-30",
+      "valor": 3798.23,
+      "nav_nova": 1.002084,
+      "bova11": 165.75
     }
   ]
 }

@@ -93,8 +93,8 @@ LEGACY_PAPER_PATH = STATE_DIR / "swing_mt5_legacy_paper.json"
 LOG_DIR = STATE_DIR / "logs"
 
 INITIAL_CAPITAL = 500.00
-# Teto operacional da carteira REAL: R$ 996,00 + aporte PIX de 29/12/2026 (R$ 1.860,01) = R$ 2.856,00
-LIVE_BUDGET = 2856.00
+# Teto operacional da carteira REAL: R$ 2.856,00 + aporte PIX de 30/12/2026 (R$ 3.798,23) = R$ 6.654,00
+LIVE_BUDGET = 6654.00
 
 UNIVERSE_NAME = "CORE_HIBRIDO_500"
 UNIVERSE = [
