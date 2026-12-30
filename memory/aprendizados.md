@@ -1,3 +1,14 @@
+## 30/12/2026 | Aporte PIX R$ 3.798,23 (50 `LFTB11`), Comparativo Fiscal `LFTB11` vs. Meli+ e Leitura do Placar
+
+- **Aporte PIX de 30/12 e escalonamento da banca (`LIVE_BUDGET = R$ 6.654,00`):**
+  - **Contexto:** Novo aporte PIX de `R$ 3.798,23` (30/12 às 10:47:32) integrado por cotas (`python tools/placar_carteira.py --aporte 3798.23`), totalizando `R$ 6.654,15` aportados.
+  - **Execução:** `scan --live` + `execute --live --force` compraram `29 LFTB11 @ R$ 131,40` (`#444059809`, `retcode 10009`, 10:50:32). Custódia real consolidada: **`50 LFTB11`** (~98,7% do patrimônio rendendo CDI) + `R$ 89,02` de resíduo livre.
+  - **Evidência:** `tools/swing_mt5_bot.py`, `state/placar_inicio.json`, `config/migracao_estado/`, commit `c4749d1`.
+
+- **Comparativo líquido `LFTB11` (com resíduo) vs. Mercado Pago Meli+ (105% CDI sem resíduo):**
+  - **Análise verificada:** Sobre `R$ 6.654,15` em 20 dias úteis (CDI ~1,02%), o resíduo de `R$ 89,02` (1,3%) deixa de render ~`R$ 0,76/mês`, mas a alíquota fixa de **15% IR + zero IOF** do `LFTB11` (~`R$ 56,38` líq.) supera os 105% CDI com **22,5% IR** do Meli+ (~`R$ 55,26` líq.), mantendo o capital pronto dentro do MT5.
+  - **Regra de comunicação:** Sempre comparar rendimento *líquido* (IR + IOF) e deixar claro que o CDI oficial do BCB (SGS 12) publica com defasagem natural de D+1 frente à cotação intradiária ao vivo do `LFTB11`.
+
 ## 29/12/2026 (tarde) | Aporte PIX por Cotas, Quebra de Lotes B3 e Pacote de Migração para Nova Máquina (GitHub)
 
 - **Pegadinha de lote padrão vs. fracionário com banca maior (`qty >= 100`):**
